@@ -1,5 +1,4 @@
-// src/algorithms/wp.js — Implementasi Metode Weighted Product
-// src/algorithms/wp.js
+// src/algorithms/wp.js - Implementasi Metode Weighted Product
 import { validateDecisionInput } from "../services/validators.js";
 
 export function rankWp({ alternatives, matrix, weights, types }) {

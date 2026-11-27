@@ -1,5 +1,4 @@
-// src/algorithms/topsis.js — Implementasi Metode TOPSIS
-// src/algorithms/topsis.js
+// src/algorithms/topsis.js - Implementasi Metode TOPSIS
 import { normalizeVector } from "./normalizers.js";
 import { applyWeights } from "./matrix.js";
 import { validateDecisionInput } from "../services/validators.js";

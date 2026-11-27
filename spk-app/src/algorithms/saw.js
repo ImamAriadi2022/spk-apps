@@ -1,5 +1,4 @@
-// src/algorithms/saw.js — Implementasi Metode SAW
-// src/algorithms/saw.js
+// src/algorithms/saw.js - Implementasi Metode SAW
 import { normalizeLinear } from "./normalizers.js";
 import { applyWeights, rowSums } from "./matrix.js";
 import { validateDecisionInput } from "../services/validators.js";

@@ -1,12 +1,24 @@
-// src/algorithms/normalizers.js
+// src/algorithms/normalizers.js - Fungsi Normalisasi Matriks Keputusan
+function getColBounds(matrix, numCols) {
+  const colMax = Array.from({ length: numCols }, (_, j) =>
+    matrix.reduce((max, row) => (row[j] > max ? row[j] : max), -Infinity)
+  );
+  const colMin = Array.from({ length: numCols }, (_, j) =>
+    matrix.reduce((min, row) => (row[j] < min ? row[j] : min), Infinity)
+  );
+  return { colMax, colMin };
+}
+
 export function normalizeLinear(matrix, types) {
   const numCols = types.length;
-  const colMax = Array.from({ length: numCols }, (_, j) => Math.max(...matrix.map((r) => r[j])));
-  const colMin = Array.from({ length: numCols }, (_, j) => Math.min(...matrix.map((r) => r[j])));
+  const { colMax, colMin } = getColBounds(matrix, numCols);
 
   return matrix.map((row) =>
     row.map((val, j) => {
-      if (types[j] === "COST") return val === 0 ? 0 : colMin[j] / val;
+      if (types[j] === "COST") {
+        if (val === 0) return 1;
+        return colMin[j] === 0 ? 0 : colMin[j] / val;
+      }
       return colMax[j] === 0 ? 0 : val / colMax[j];
     })
   );
@@ -22,8 +34,7 @@ export function normalizeVector(matrix) {
 
 export function normalizeMinMax(matrix, types) {
   const numCols = types.length;
-  const colMax = Array.from({ length: numCols }, (_, j) => Math.max(...matrix.map((r) => r[j])));
-  const colMin = Array.from({ length: numCols }, (_, j) => Math.min(...matrix.map((r) => r[j])));
+  const { colMax, colMin } = getColBounds(matrix, numCols);
 
   return matrix.map((row) =>
     row.map((val, j) => {

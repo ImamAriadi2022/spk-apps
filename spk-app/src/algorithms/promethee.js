@@ -1,5 +1,4 @@
-// src/algorithms/promethee.js — Implementasi Metode PROMETHEE II
-// src/algorithms/promethee.js
+// src/algorithms/promethee.js - Implementasi Metode PROMETHEE II
 import { validateDecisionInput } from "../services/validators.js";
 
 export function rankPromethee({ alternatives, matrix, weights, types }) {

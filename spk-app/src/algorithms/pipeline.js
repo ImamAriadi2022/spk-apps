@@ -1,5 +1,4 @@
-// src/algorithms/pipeline.js — Orkestrasi Hybrid AHP & Metode MADM
-// src/algorithms/pipeline.js
+// src/algorithms/pipeline.js - Orkestrasi Hybrid AHP & Metode MADM
 import { calculateAhpWeights } from "./ahp.js";
 import { rankSaw } from "./saw.js";
 import { rankWp } from "./wp.js";
@@ -25,6 +24,11 @@ export function runHybridDecision({
   let ahpSummary = null;
 
   if (pairwiseMatrix) {
+    if (!Array.isArray(pairwiseMatrix) || pairwiseMatrix.length !== types.length) {
+      throw new Error(
+        `Dimensi matriks perbandingan berpasangan AHP (${pairwiseMatrix?.length ?? 0}) harus sama dengan jumlah kriteria (${types.length}).`
+      );
+    }
     ahpSummary = calculateAhpWeights(pairwiseMatrix);
     if (!ahpSummary.isConsistent) {
       throw new Error(`Matriks AHP tidak konsisten (CR = ${ahpSummary.cr} >= 0.10).`);
@@ -32,7 +36,8 @@ export function runHybridDecision({
     activeWeights = ahpSummary.weights;
   }
 
-  const ranker = RANKERS[rankingMethod.toUpperCase()];
+  const normalizedMethod = String(rankingMethod || "TOPSIS").toUpperCase();
+  const ranker = RANKERS[normalizedMethod];
   if (!ranker) {
     throw new Error(`Metode perangkingan ${rankingMethod} tidak dikenali.`);
   }
