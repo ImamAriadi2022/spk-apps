@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
-    "@prisma/orm-postgres": "^8.0.0-rc.25",
     "dotenv": "^18.0.10",
     "next": "16.4.6",
     "pg": "^8.23.1",
@@ -19,9 +18,13 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@prisma/cli": "^8.0.0-rc.36",
     "@prisma/cli-engine": "^0.10.4",
+    "@prisma/orm-postgres": "^8.0.0-rc.25",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
+    "engine": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "^8.0.0-rc.36",

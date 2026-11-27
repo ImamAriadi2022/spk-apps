@@ -1,21 +1,58 @@
 // use prisma-8
-
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum CriteriaType {
+  BENEFIT
+  COST
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model DecisionCase {
+  id           String        @id @onCreate(cuid(2))
+  title        String
+  description  String?
+  createdAt    DateTime      @default(now())
+  alternatives Alternative[]
+  criteria     Criterion[]
+}
+
+model Alternative {
+  id             String            @id @onCreate(cuid(2))
+  code           String
+  name           String
+  decisionCaseId String
+  decisionCase   DecisionCase      @relation(fields: [decisionCaseId], references: [id], onDelete: Cascade)
+  scores         EvaluationScore[]
+
+  @@unique([decisionCaseId, code])
+}
+
+model Criterion {
+  id             String            @id @onCreate(cuid(2))
+  code           String
+  name           String
+  type           CriteriaType      @default(BENEFIT)
+  weight         NumericString(10, 4)
+  decisionCaseId String
+  decisionCase   DecisionCase      @relation(fields: [decisionCaseId], references: [id], onDelete: Cascade)
+  subCriteria    SubCriterion[]
+  scores         EvaluationScore[]
+
+  @@unique([decisionCaseId, code])
+}
+
+model SubCriterion {
+  id          String              @id @onCreate(cuid(2))
+  label       String
+  scoreValue  NumericString(10, 4)
+  criterionId String
+  criterion   Criterion           @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+}
+
+model EvaluationScore {
+  id            String              @id @onCreate(cuid(2))
+  value         NumericString(12, 4)
+  alternativeId String
+  criterionId   String
+  alternative   Alternative         @relation(fields: [alternativeId], references: [id], onDelete: Cascade)
+  criterion     Criterion           @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  @@unique([alternativeId, criterionId])
 }
